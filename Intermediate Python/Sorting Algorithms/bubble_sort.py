@@ -4,30 +4,28 @@
 """
 #Sorts the list in place, from smallest to largest
 def bubble_sort(random_list):
-    #External cycle: each pass moves the largest remaining number to the end
-    for outer_index in range(0, len(random_list) -1):
-        #Internal cycle: compares neighbor pairs; the limit shrinks because the end is already sorted.
-        for index in range(0, len(random_list) -1 - outer_index):
+    #External cycle: each pass moves the smallest remaining number to the front
+    for outer_index in range(0, len(random_list) - 1):
+        #Internal cycle: goes from the end toward the front, comparing each value with its left neighbor.
+        for index in range(len(random_list) - 1, outer_index, -1):
             #Saves the two neighboring values to compare them
             current = random_list[index]
-            next_element = random_list[index + 1]
-            #If the left value is greater, it must move to the right and swap the two values
-            if current > next_element:
-                random_list[index] = next_element
-                random_list[index + 1] = current
+            left_element = random_list[index - 1]
+            #If the right value is smaller than its left neighbor, they must swap.
+            if current < left_element:
+                random_list[index] = left_element
+                random_list[index - 1] = current
 
-    #Prints from the last position back to the first, from largest to smallest
-    for position in range(len(random_list) -1, -1, -1):
-        #Last value printed (position 0):
+    #Prints from the last position back to the first. The output is largest to smallest.
+    for position in range(len(random_list) - 1, -1, -1):
+        #Last value (position 0): print with a newline
         if position == 0:
             print(random_list[position])
-        #Print with a newline
+        #Prints with a comma and no newline.
         else:
             print(random_list[position], end=",")
 
 #Unordered list
 my_list = [18, -11, 68, 6, 32, 53, -2]
-#Calls the function
+#Sorts my_list from smallest to largest.
 bubble_sort(my_list)
-
-
