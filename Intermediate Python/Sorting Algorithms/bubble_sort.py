@@ -16,14 +16,14 @@ def bubble_sort(random_list):
                 random_list[index] = left_element
                 random_list[index - 1] = current
 
-    #Prints from the last position back to the first. The output is largest to smallest.
-    for position in range(len(random_list) - 1, -1, -1):
-        #Last value (position 0): print with a newline
-        if position == 0:
+    #Prints from the first position to the last. The output is smallest to largest.
+    for position in range(len(random_list)):
+        #Last position: print with a newline.
+        if position == len(random_list) - 1:
             print(random_list[position])
-        #Prints with a comma and no newline.
+        #Other values: print with a comma and space, no newline.
         else:
-            print(random_list[position], end=",")
+            print(random_list[position], end=", ")
 
 #Unordered list
 my_list = [18, -11, 68, 6, 32, 53, -2]
